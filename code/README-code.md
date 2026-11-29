@@ -1,7 +1,7 @@
 # Paper #1 — Code
 
 Code for: **"Episodic Failure Memory Does Not Help Text-to-SQL Agents:
-A Compute-Fair, Corrected-Label Evaluation on BIRD"** (Mogana Kumaran
+An Attempt-Matched, Corrected-Label Evaluation on BIRD"** (Mogana Kumaran
 Sivaraman, PVLDB revision, 2026-11-23).
 This repository is the public release package: the code in this directory,
 and the manuscript (`paper/`), protocol (`protocol/`), traces (`traces/`),

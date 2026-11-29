@@ -1,6 +1,6 @@
 # Episodic Failure Memory Does Not Help Text-to-SQL Agents
 
-**A Compute-Fair, Corrected-Label Evaluation on BIRD**
+**An Attempt-Matched, Corrected-Label Evaluation on BIRD**
 
 Mogana Kumaran Sivaraman — Independent Researcher, San Francisco, CA, USA
 
@@ -62,7 +62,7 @@ Code is released under the MIT License (see `LICENSE`). Paper text, protocol doc
 ```bibtex
 @article{sivaraman2026failurememory,
   title   = {Episodic Failure Memory Does Not Help Text-to-SQL Agents:
-             A Compute-Fair, Corrected-Label Evaluation on BIRD},
+             An Attempt-Matched, Corrected-Label Evaluation on BIRD},
   author  = {Sivaraman, Mogana Kumaran},
   journal = {arXiv preprint},
   year    = {2026},
