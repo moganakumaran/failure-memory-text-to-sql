@@ -1,0 +1,1177 @@
+{
+ "pred_limit_s": 90.0,
+ "gold_limit_s": 20.0,
+ "validation": {
+  "V1_adjusted_gold_text_60_of_60": true,
+  "a6_contrast_reproduction": {
+   "paired_drift_effect_A0_corrected_old": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.1542,
+     "ci95": [
+      -0.2667,
+      -0.0417
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.1542,
+     "ci95": [
+      -0.2667,
+      -0.0417
+     ]
+    },
+    "match": true
+   },
+   "paired_drift_effect_A0_corrected_new": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0833,
+     "ci95": [
+      -0.175,
+      0.0042
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0833,
+     "ci95": [
+      -0.175,
+      0.0042
+     ]
+    },
+    "match": true
+   },
+   "paired_drift_effect_A0_original_sanity": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0833,
+     "ci95": [
+      -0.1833,
+      0.0125
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0833,
+     "ci95": [
+      -0.1833,
+      0.0125
+     ]
+    },
+    "match": true
+   },
+   "A1_minus_A0_drift_corrected_old": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0083,
+     "ci95": [
+      -0.05,
+      0.0333
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0083,
+     "ci95": [
+      -0.05,
+      0.0333
+     ]
+    },
+    "match": true
+   },
+   "A1_minus_A0_drift_corrected_new": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.1,
+      0.0083
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.1,
+      0.0083
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A0_drift_corrected_old": {
+    "got": {
+     "tasks": 60,
+     "diff": 0.0125,
+     "ci95": [
+      -0.0292,
+      0.0542
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": 0.0125,
+     "ci95": [
+      -0.0292,
+      0.0542
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A0_drift_corrected_new": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0125,
+     "ci95": [
+      -0.0625,
+      0.0375
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0125,
+     "ci95": [
+      -0.0625,
+      0.0375
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A1_drift_corrected_old": {
+    "got": {
+     "tasks": 60,
+     "diff": 0.0208,
+     "ci95": [
+      -0.0167,
+      0.0667
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": 0.0208,
+     "ci95": [
+      -0.0167,
+      0.0667
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A1_drift_corrected_new": {
+    "got": {
+     "tasks": 60,
+     "diff": 0.0333,
+     "ci95": [
+      -0.0208,
+      0.0917
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": 0.0333,
+     "ci95": [
+      -0.0208,
+      0.0917
+     ]
+    },
+    "match": true
+   },
+   "A1_minus_A0_drift_original_sanity": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.0958,
+      0.0083
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.0958,
+      0.0083
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A0_drift_original_sanity": {
+    "got": {
+     "tasks": 60,
+     "diff": -0.0167,
+     "ci95": [
+      -0.0667,
+      0.0292
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": -0.0167,
+     "ci95": [
+      -0.0667,
+      0.0292
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A1_drift_original_sanity": {
+    "got": {
+     "tasks": 60,
+     "diff": 0.0292,
+     "ci95": [
+      -0.0208,
+      0.0792
+     ]
+    },
+    "published": {
+     "tasks": 60,
+     "diff": 0.0292,
+     "ci95": [
+      -0.0208,
+      0.0792
+     ]
+    },
+    "match": true
+   },
+   "paired_drift_effect_A0_corrected_old_silent": {
+    "got": {
+     "tasks": 33,
+     "diff": 0.0606,
+     "ci95": [
+      -0.053,
+      0.1894
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": 0.0606,
+     "ci95": [
+      -0.053,
+      0.1894
+     ]
+    },
+    "match": true
+   },
+   "paired_drift_effect_A0_corrected_new_silent": {
+    "got": {
+     "tasks": 33,
+     "diff": -0.0985,
+     "ci95": [
+      -0.2424,
+      0.0379
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": -0.0985,
+     "ci95": [
+      -0.2424,
+      0.0379
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A0_drift_corrected_old_silent": {
+    "got": {
+     "tasks": 33,
+     "diff": 0.0227,
+     "ci95": [
+      -0.0455,
+      0.0985
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": 0.0227,
+     "ci95": [
+      -0.0455,
+      0.0985
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A0_drift_corrected_new_silent": {
+    "got": {
+     "tasks": 33,
+     "diff": 0.0152,
+     "ci95": [
+      -0.0379,
+      0.0606
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": 0.0152,
+     "ci95": [
+      -0.0379,
+      0.0606
+     ]
+    },
+    "match": true
+   },
+   "A1_minus_A0_drift_corrected_old_silent": {
+    "got": {
+     "tasks": 33,
+     "diff": -0.0152,
+     "ci95": [
+      -0.0909,
+      0.0606
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": -0.0152,
+     "ci95": [
+      -0.0909,
+      0.0606
+     ]
+    },
+    "match": true
+   },
+   "A1_minus_A0_drift_corrected_new_silent": {
+    "got": {
+     "tasks": 33,
+     "diff": -0.053,
+     "ci95": [
+      -0.1061,
+      -0.0076
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": -0.053,
+     "ci95": [
+      -0.1061,
+      -0.0076
+     ]
+    },
+    "match": true
+   },
+   "A4_minus_A0_drift_original_silent_sanity": {
+    "got": {
+     "tasks": 33,
+     "diff": 0.0,
+     "ci95": [
+      -0.0455,
+      0.0455
+     ]
+    },
+    "published": {
+     "tasks": 33,
+     "diff": 0.0,
+     "ci95": [
+      -0.0455,
+      0.0455
+     ]
+    },
+    "match": true
+   }
+  }
+ },
+ "defective9": [
+  98,
+  846,
+  847,
+  862,
+  1025,
+  1030,
+  1032,
+  1157,
+  1471
+ ],
+ "clean51": [
+  5,
+  12,
+  17,
+  24,
+  25,
+  27,
+  94,
+  95,
+  99,
+  116,
+  195,
+  197,
+  198,
+  200,
+  201,
+  346,
+  347,
+  349,
+  352,
+  366,
+  371,
+  531,
+  532,
+  533,
+  539,
+  549,
+  565,
+  717,
+  719,
+  723,
+  726,
+  728,
+  859,
+  861,
+  1028,
+  1035,
+  1036,
+  1149,
+  1150,
+  1152,
+  1156,
+  1317,
+  1322,
+  1323,
+  1331,
+  1334,
+  1483,
+  1484,
+  1486,
+  1493,
+  1498
+ ],
+ "silent_all": [
+  24,
+  94,
+  95,
+  98,
+  99,
+  197,
+  198,
+  200,
+  347,
+  366,
+  531,
+  539,
+  549,
+  717,
+  719,
+  723,
+  726,
+  846,
+  847,
+  859,
+  861,
+  862,
+  1025,
+  1030,
+  1032,
+  1036,
+  1156,
+  1157,
+  1334,
+  1471,
+  1483,
+  1486,
+  1493
+ ],
+ "silent_clean": [
+  24,
+  94,
+  95,
+  99,
+  197,
+  198,
+  200,
+  347,
+  366,
+  531,
+  539,
+  549,
+  717,
+  719,
+  723,
+  726,
+  859,
+  861,
+  1036,
+  1156,
+  1334,
+  1483,
+  1486,
+  1493
+ ],
+ "sqlonly_adjusted_gold_summary": {
+  "executes_on_drifted": 60,
+  "exec_failures": [],
+  "rename_validation": {
+   "5": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "12": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "17": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "25": "PASS (alias-restricted fallback): adjusted result on drifted DB == corrected result on original DB",
+   "27": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "195": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "201": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "346": "UNCHECKABLE: corrected gold does not execute on original DB: OperationalError: interrupted",
+   "349": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "352": "UNCHECKABLE: corrected gold does not execute on original DB: OperationalError: interrupted",
+   "371": "UNCHECKABLE: corrected gold does not execute on original DB: OperationalError: interrupted",
+   "532": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "533": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1028": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1035": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1149": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1150": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1152": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1317": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1322": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1323": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1484": "PASS: adjusted result on drifted DB == corrected result on original DB",
+   "1498": "PASS: adjusted result on drifted DB == corrected result on original DB"
+  },
+  "transform_status": {
+   "5": "applied",
+   "12": "applied",
+   "17": "applied",
+   "24": "identity",
+   "25": "applied-fallback",
+   "27": "applied",
+   "94": "identity",
+   "95": "identity",
+   "98": "applied",
+   "99": "identity",
+   "116": "identity",
+   "195": "applied",
+   "197": "noop-literal-absent",
+   "198": "noop-literal-absent",
+   "200": "noop-literal-absent",
+   "201": "applied",
+   "346": "applied",
+   "347": "applied",
+   "349": "applied",
+   "352": "applied",
+   "366": "applied",
+   "371": "applied",
+   "531": "identity",
+   "532": "applied",
+   "533": "applied",
+   "539": "noop-literal-absent",
+   "549": "noop-literal-absent",
+   "565": "identity",
+   "717": "applied",
+   "719": "applied",
+   "723": "applied",
+   "726": "applied",
+   "728": "identity",
+   "846": "identity",
+   "847": "identity",
+   "859": "applied",
+   "861": "noop-literal-absent",
+   "862": "identity",
+   "1025": "identity",
+   "1028": "applied",
+   "1030": "identity",
+   "1032": "identity",
+   "1035": "applied",
+   "1036": "identity",
+   "1149": "applied",
+   "1150": "applied",
+   "1152": "applied",
+   "1156": "identity",
+   "1157": "identity",
+   "1317": "applied",
+   "1322": "applied",
+   "1323": "applied",
+   "1331": "identity",
+   "1334": "noop-literal-absent",
+   "1471": "applied",
+   "1483": "applied",
+   "1484": "applied",
+   "1486": "applied",
+   "1493": "applied",
+   "1498": "applied"
+  }
+ },
+ "full_adjusted_gold_summary": {
+  "executes_on_drifted": 60
+ },
+ "bases": {
+  "original": {
+   "all60": {
+    "paired_drift_effect_A0": {
+     "tasks": 60,
+     "diff": -0.0833,
+     "ci95": [
+      -0.1833,
+      0.0167
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.1,
+      0.0083
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 60,
+     "diff": -0.0167,
+     "ci95": [
+      -0.0625,
+      0.0292
+     ]
+    },
+    "A4_minus_A1": {
+     "tasks": 60,
+     "diff": 0.0292,
+     "ci95": [
+      -0.0208,
+      0.0792
+     ]
+    },
+    "levels": {
+     "undrifted_A0": {
+      "tasks": 60,
+      "pass1": 0.3917
+     },
+     "drifted_A0": {
+      "tasks": 60,
+      "pass1": 0.3083
+     },
+     "drifted_A1": {
+      "tasks": 60,
+      "pass1": 0.2625
+     },
+     "drifted_A4": {
+      "tasks": 60,
+      "pass1": 0.2917
+     }
+    }
+   },
+   "clean51": {
+    "paired_drift_effect_A0": {
+     "tasks": 51,
+     "diff": -0.1127,
+     "ci95": [
+      -0.1961,
+      -0.0392
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 51,
+     "diff": -0.0539,
+     "ci95": [
+      -0.1127,
+      0.0049
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 51,
+     "diff": -0.0196,
+     "ci95": [
+      -0.0735,
+      0.0343
+     ]
+    },
+    "A4_minus_A1": {
+     "tasks": 51,
+     "diff": 0.0343,
+     "ci95": [
+      -0.0196,
+      0.0931
+     ]
+    },
+    "levels": {
+     "undrifted_A0": {
+      "tasks": 51,
+      "pass1": 0.3725
+     },
+     "drifted_A0": {
+      "tasks": 51,
+      "pass1": 0.2598
+     },
+     "drifted_A1": {
+      "tasks": 51,
+      "pass1": 0.2059
+     },
+     "drifted_A4": {
+      "tasks": 51,
+      "pass1": 0.2402
+     }
+    }
+   },
+   "silent_all33": {
+    "paired_drift_effect_A0": {
+     "tasks": 33,
+     "diff": -0.1061,
+     "ci95": [
+      -0.2652,
+      0.053
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 33,
+     "diff": -0.0379,
+     "ci95": [
+      -0.0833,
+      0.0
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 33,
+     "diff": 0.0,
+     "ci95": [
+      -0.0455,
+      0.0455
+     ]
+    }
+   },
+   "silent_clean24": {
+    "paired_drift_effect_A0": {
+     "tasks": 24,
+     "diff": -0.1771,
+     "ci95": [
+      -0.3229,
+      -0.0625
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 24,
+     "diff": -0.0521,
+     "ci95": [
+      -0.1042,
+      -0.0104
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 24,
+     "diff": 0.0,
+     "ci95": [
+      -0.0625,
+      0.0521
+     ]
+    }
+   }
+  },
+  "full_adjusted": {
+   "all60": {
+    "paired_drift_effect_A0": {
+     "tasks": 60,
+     "diff": -0.0833,
+     "ci95": [
+      -0.175,
+      0.0083
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.0958,
+      0.0083
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 60,
+     "diff": -0.0125,
+     "ci95": [
+      -0.0625,
+      0.0375
+     ]
+    },
+    "A4_minus_A1": {
+     "tasks": 60,
+     "diff": 0.0333,
+     "ci95": [
+      -0.0208,
+      0.0917
+     ]
+    },
+    "levels": {
+     "undrifted_A0": {
+      "tasks": 60,
+      "pass1": 0.4458
+     },
+     "drifted_A0": {
+      "tasks": 60,
+      "pass1": 0.3625
+     },
+     "drifted_A1": {
+      "tasks": 60,
+      "pass1": 0.3167
+     },
+     "drifted_A4": {
+      "tasks": 60,
+      "pass1": 0.35
+     }
+    }
+   },
+   "clean51": {
+    "paired_drift_effect_A0": {
+     "tasks": 51,
+     "diff": -0.1176,
+     "ci95": [
+      -0.2059,
+      -0.0392
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 51,
+     "diff": -0.0539,
+     "ci95": [
+      -0.1127,
+      0.0049
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 51,
+     "diff": -0.0196,
+     "ci95": [
+      -0.0735,
+      0.0343
+     ]
+    },
+    "A4_minus_A1": {
+     "tasks": 51,
+     "diff": 0.0343,
+     "ci95": [
+      -0.0294,
+      0.098
+     ]
+    },
+    "levels": {
+     "undrifted_A0": {
+      "tasks": 51,
+      "pass1": 0.4265
+     },
+     "drifted_A0": {
+      "tasks": 51,
+      "pass1": 0.3088
+     },
+     "drifted_A1": {
+      "tasks": 51,
+      "pass1": 0.2549
+     },
+     "drifted_A4": {
+      "tasks": 51,
+      "pass1": 0.2892
+     }
+    }
+   },
+   "silent_all33": {
+    "paired_drift_effect_A0": {
+     "tasks": 33,
+     "diff": -0.0985,
+     "ci95": [
+      -0.2424,
+      0.0379
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 33,
+     "diff": -0.053,
+     "ci95": [
+      -0.1061,
+      -0.0076
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 33,
+     "diff": 0.0152,
+     "ci95": [
+      -0.0379,
+      0.0682
+     ]
+    }
+   },
+   "silent_clean24": {
+    "paired_drift_effect_A0": {
+     "tasks": 24,
+     "diff": -0.1771,
+     "ci95": [
+      -0.3229,
+      -0.0521
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 24,
+     "diff": -0.0729,
+     "ci95": [
+      -0.1354,
+      -0.0208
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 24,
+     "diff": 0.0104,
+     "ci95": [
+      -0.0521,
+      0.0729
+     ]
+    }
+   }
+  },
+  "sqlonly_adjusted": {
+   "all60": {
+    "paired_drift_effect_A0": {
+     "tasks": 60,
+     "diff": -0.0583,
+     "ci95": [
+      -0.1667,
+      0.0458
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 60,
+     "diff": -0.0458,
+     "ci95": [
+      -0.0958,
+      0.0083
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 60,
+     "diff": -0.0167,
+     "ci95": [
+      -0.0667,
+      0.0333
+     ]
+    },
+    "A4_minus_A1": {
+     "tasks": 60,
+     "diff": 0.0292,
+     "ci95": [
+      -0.025,
+      0.0875
+     ]
+    },
+    "levels": {
+     "undrifted_A0": {
+      "tasks": 60,
+      "pass1": 0.4083
+     },
+     "drifted_A0": {
+      "tasks": 60,
+      "pass1": 0.35
+     },
+     "drifted_A1": {
+      "tasks": 60,
+      "pass1": 0.3042
+     },
+     "drifted_A4": {
+      "tasks": 60,
+      "pass1": 0.3333
+     }
+    }
+   },
+   "clean51": {
+    "paired_drift_effect_A0": {
+     "tasks": 51,
+     "diff": -0.0735,
+     "ci95": [
+      -0.1765,
+      0.0245
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 51,
+     "diff": -0.0539,
+     "ci95": [
+      -0.1127,
+      0.0049
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 51,
+     "diff": -0.0196,
+     "ci95": [
+      -0.0735,
+      0.0343
+     ]
+    },
+    "A4_minus_A1": {
+     "tasks": 51,
+     "diff": 0.0343,
+     "ci95": [
+      -0.0294,
+      0.098
+     ]
+    },
+    "levels": {
+     "undrifted_A0": {
+      "tasks": 51,
+      "pass1": 0.3824
+     },
+     "drifted_A0": {
+      "tasks": 51,
+      "pass1": 0.3088
+     },
+     "drifted_A1": {
+      "tasks": 51,
+      "pass1": 0.2549
+     },
+     "drifted_A4": {
+      "tasks": 51,
+      "pass1": 0.2892
+     }
+    }
+   },
+   "silent_all33": {
+    "paired_drift_effect_A0": {
+     "tasks": 33,
+     "diff": -0.1212,
+     "ci95": [
+      -0.2727,
+      0.0227
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 33,
+     "diff": -0.053,
+     "ci95": [
+      -0.1061,
+      -0.0076
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 33,
+     "diff": 0.0076,
+     "ci95": [
+      -0.0455,
+      0.053
+     ]
+    }
+   },
+   "silent_clean24": {
+    "paired_drift_effect_A0": {
+     "tasks": 24,
+     "diff": -0.1771,
+     "ci95": [
+      -0.3229,
+      -0.0521
+     ]
+    },
+    "A1_minus_A0": {
+     "tasks": 24,
+     "diff": -0.0729,
+     "ci95": [
+      -0.1354,
+      -0.0208
+     ]
+    },
+    "A4_minus_A0": {
+     "tasks": 24,
+     "diff": 0.0104,
+     "ci95": [
+      -0.0521,
+      0.0729
+     ]
+    }
+   }
+  }
+ },
+ "changed_gold_sqlonly_drift": {
+  "n": 21,
+  "qids": [
+   5,
+   12,
+   17,
+   24,
+   25,
+   94,
+   197,
+   198,
+   347,
+   349,
+   352,
+   371,
+   565,
+   726,
+   847,
+   1028,
+   1032,
+   1036,
+   1149,
+   1322,
+   1323
+  ],
+  "execution_equivalence": {
+   "5": {
+    "database": "california_schools",
+    "verdict": "string_differs_results_EQUAL"
+   },
+   "12": {
+    "database": "california_schools",
+    "verdict": "string_differs_results_EQUAL"
+   },
+   "17": {
+    "database": "california_schools",
+    "verdict": "string_differs_results_EQUAL"
+   },
+   "24": {
+    "database": "california_schools",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "25": {
+    "database": "california_schools",
+    "verdict": "string_differs_results_EQUAL"
+   },
+   "94": {
+    "database": "financial",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "197": {
+    "database": "toxicology",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "198": {
+    "database": "toxicology",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "347": {
+    "database": "card_games",
+    "verdict": "execution_error"
+   },
+   "349": {
+    "database": "card_games",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "352": {
+    "database": "card_games",
+    "verdict": "execution_error"
+   },
+   "371": {
+    "database": "card_games",
+    "verdict": "execution_error"
+   },
+   "565": {
+    "database": "codebase_community",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "726": {
+    "database": "superhero",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "847": {
+    "database": "formula_1",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "1028": {
+    "database": "european_football_2",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "1032": {
+    "database": "european_football_2",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "1036": {
+    "database": "european_football_2",
+    "verdict": "string_differs_results_EQUAL"
+   },
+   "1149": {
+    "database": "thrombosis_prediction",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "1322": {
+    "database": "student_club",
+    "verdict": "string_differs_results_DIFFER"
+   },
+   "1323": {
+    "database": "student_club",
+    "verdict": "string_differs_results_EQUAL"
+   }
+  }
+ }
+}

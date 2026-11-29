@@ -1,0 +1,911 @@
+{
+ "basis": "SQL-only corrected golds (arcwise_plat_sql_only_with_diff.json), matched to the original BIRD question/evidence the agents were prompted with",
+ "validation_gates": {
+  "G1_stored_mini_A1-A0": true,
+  "G1_stored_mini_A2-A0": true,
+  "G1_stored_mini_A3-A0": true,
+  "G1_stored_mini_A3-A1": true,
+  "G1_stored_mini_A2-A1": true,
+  "G1_stored_abl_A1NV-A0NV": true,
+  "G1_stored_rep_A1-A0": true,
+  "G1_stored_rep_A3-A0": true,
+  "G1_stored_rep_A3-A1": true,
+  "G1_stored_A1T-A0NV": true,
+  "G1_stored_A1T-A1NV": true,
+  "G1b_A15_stream_replication": true,
+  "G2_A3-A0NV_original": true,
+  "G3_rescored_mini_A1-A0": true,
+  "G3_rescored_mini_A2-A0": true,
+  "G3_rescored_mini_A3-A0": true,
+  "G3_rescored_mini_A3-A1": true,
+  "G3_rescored_mini_A2-A1": true,
+  "G3_rescored_abl_A1NV-A0NV": true,
+  "G3_rescored_rep_A1-A0": true,
+  "G3_rescored_rep_A3-A0": true,
+  "G3_rescored_rep_A3-A1": true,
+  "G3_rescored_A1T-A0NV": true,
+  "G3_rescored_A1T-A1NV": true,
+  "G4_sqlonly_A3-A0_vs_adjudication": false
+ },
+ "rescore_agreement_full_vs_stored": {
+  "agree": 1960,
+  "disagree": 0,
+  "examples": []
+ },
+ "differing_gold_qids_in_49": [
+  92,
+  242,
+  356,
+  557,
+  1094,
+  1155,
+  1209,
+  1243
+ ],
+ "changed_gold_sqlonly": {
+  "n": 15,
+  "qids": [
+   11,
+   28,
+   77,
+   115,
+   402,
+   557,
+   682,
+   1037,
+   1040,
+   1103,
+   1114,
+   1205,
+   1243,
+   1473,
+   1490
+  ]
+ },
+ "changed_gold_full": {
+  "n": 20,
+  "qids": [
+   11,
+   28,
+   77,
+   92,
+   115,
+   242,
+   356,
+   402,
+   682,
+   1037,
+   1040,
+   1094,
+   1103,
+   1114,
+   1155,
+   1205,
+   1209,
+   1243,
+   1473,
+   1490
+  ]
+ },
+ "input_identical_qids": [
+  89,
+  100,
+  115,
+  138,
+  230,
+  327,
+  459,
+  537,
+  544,
+  578,
+  781,
+  797,
+  800,
+  868,
+  909,
+  1040,
+  1096,
+  1103,
+  1114,
+  1351,
+  1352,
+  1368,
+  1472,
+  1476
+ ],
+ "provenance_safe_qids": [
+  11,
+  28,
+  77,
+  89,
+  100,
+  115,
+  138,
+  168,
+  208,
+  230,
+  273,
+  327,
+  340,
+  402,
+  459,
+  537,
+  544,
+  578,
+  682,
+  781,
+  797,
+  800,
+  868,
+  909,
+  1037,
+  1040,
+  1084,
+  1088,
+  1096,
+  1103,
+  1114,
+  1195,
+  1205,
+  1351,
+  1352,
+  1368,
+  1426,
+  1472,
+  1473,
+  1476,
+  1490
+ ],
+ "levels_sqlonly_49": {
+  "A0": {
+   "tasks": 49,
+   "pass1": 0.5867
+  },
+  "A1": {
+   "tasks": 49,
+   "pass1": 0.5816
+  },
+  "A2": {
+   "tasks": 49,
+   "pass1": 0.5459
+  },
+  "A3": {
+   "tasks": 49,
+   "pass1": 0.6684
+  },
+  "A0NV": {
+   "tasks": 49,
+   "pass1": 0.6531
+  },
+  "A1NV": {
+   "tasks": 49,
+   "pass1": 0.6735
+  },
+  "A1T": {
+   "tasks": 49,
+   "pass1": 0.6684
+  },
+  "repA0": {
+   "tasks": 49,
+   "pass1": 0.4694
+  },
+  "repA1": {
+   "tasks": 49,
+   "pass1": 0.5051
+  },
+  "repA3": {
+   "tasks": 49,
+   "pass1": 0.4949
+  }
+ },
+ "levels_full_rescored_49": {
+  "A0": {
+   "tasks": 49,
+   "pass1": 0.6071
+  },
+  "A1": {
+   "tasks": 49,
+   "pass1": 0.5969
+  },
+  "A2": {
+   "tasks": 49,
+   "pass1": 0.5612
+  },
+  "A3": {
+   "tasks": 49,
+   "pass1": 0.6071
+  },
+  "A0NV": {
+   "tasks": 49,
+   "pass1": 0.5969
+  },
+  "A1NV": {
+   "tasks": 49,
+   "pass1": 0.6173
+  },
+  "A1T": {
+   "tasks": 49,
+   "pass1": 0.6173
+  },
+  "repA0": {
+   "tasks": 49,
+   "pass1": 0.4541
+  },
+  "repA1": {
+   "tasks": 49,
+   "pass1": 0.4847
+  },
+  "repA3": {
+   "tasks": 49,
+   "pass1": 0.4949
+  }
+ },
+ "contrasts_sqlonly_49": {
+  "mini_A1-A0": {
+   "tasks": 49,
+   "x_pass1": 0.5816,
+   "y_pass1": 0.5867,
+   "diff": -0.0051,
+   "ci95": [
+    -0.0561,
+    0.0459
+   ]
+  },
+  "mini_A2-A0": {
+   "tasks": 49,
+   "x_pass1": 0.5459,
+   "y_pass1": 0.5867,
+   "diff": -0.0408,
+   "ci95": [
+    -0.102,
+    0.0153
+   ]
+  },
+  "mini_A3-A0": {
+   "tasks": 49,
+   "x_pass1": 0.6684,
+   "y_pass1": 0.5867,
+   "diff": 0.0816,
+   "ci95": [
+    -0.0102,
+    0.1837
+   ]
+  },
+  "mini_A3-A1": {
+   "tasks": 49,
+   "x_pass1": 0.6684,
+   "y_pass1": 0.5816,
+   "diff": 0.0867,
+   "ci95": [
+    -0.0102,
+    0.1888
+   ]
+  },
+  "mini_A2-A1": {
+   "tasks": 49,
+   "x_pass1": 0.5459,
+   "y_pass1": 0.5816,
+   "diff": -0.0357,
+   "ci95": [
+    -0.0765,
+    0.0051
+   ]
+  },
+  "abl_A1NV-A0NV": {
+   "tasks": 49,
+   "x_pass1": 0.6735,
+   "y_pass1": 0.6531,
+   "diff": 0.0204,
+   "ci95": [
+    -0.0408,
+    0.0816
+   ]
+  },
+  "rep_A1-A0": {
+   "tasks": 49,
+   "x_pass1": 0.5051,
+   "y_pass1": 0.4694,
+   "diff": 0.0357,
+   "ci95": [
+    0.0,
+    0.0867
+   ]
+  },
+  "rep_A3-A0": {
+   "tasks": 49,
+   "x_pass1": 0.4949,
+   "y_pass1": 0.4694,
+   "diff": 0.0255,
+   "ci95": [
+    -0.0612,
+    0.1122
+   ]
+  },
+  "rep_A3-A1": {
+   "tasks": 49,
+   "x_pass1": 0.4949,
+   "y_pass1": 0.5051,
+   "diff": -0.0102,
+   "ci95": [
+    -0.1122,
+    0.0918
+   ]
+  },
+  "A1T-A0NV": {
+   "tasks": 49,
+   "x_pass1": 0.6684,
+   "y_pass1": 0.6531,
+   "diff": 0.0153,
+   "ci95": [
+    -0.051,
+    0.0816
+   ]
+  },
+  "A1T-A1NV": {
+   "tasks": 49,
+   "x_pass1": 0.6684,
+   "y_pass1": 0.6735,
+   "diff": -0.0051,
+   "ci95": [
+    -0.0765,
+    0.0612
+   ]
+  },
+  "A3-A0NV": {
+   "tasks": 49,
+   "x_pass1": 0.6684,
+   "y_pass1": 0.6531,
+   "diff": 0.0153,
+   "ci95": [
+    -0.0459,
+    0.0714
+   ]
+  }
+ },
+ "contrasts_sqlonly_changed_only": {
+  "mini_A1-A0": {
+   "tasks": 15,
+   "x_pass1": 0.5,
+   "y_pass1": 0.5,
+   "diff": 0.0,
+   "ci95": [
+    -0.1,
+    0.1
+   ]
+  },
+  "mini_A2-A0": {
+   "tasks": 15,
+   "x_pass1": 0.45,
+   "y_pass1": 0.5,
+   "diff": -0.05,
+   "ci95": [
+    -0.1833,
+    0.0667
+   ]
+  },
+  "mini_A3-A0": {
+   "tasks": 15,
+   "x_pass1": 0.55,
+   "y_pass1": 0.5,
+   "diff": 0.05,
+   "ci95": [
+    -0.0667,
+    0.2
+   ]
+  },
+  "mini_A3-A1": {
+   "tasks": 15,
+   "x_pass1": 0.55,
+   "y_pass1": 0.5,
+   "diff": 0.05,
+   "ci95": [
+    -0.1167,
+    0.2333
+   ]
+  },
+  "mini_A2-A1": {
+   "tasks": 15,
+   "x_pass1": 0.45,
+   "y_pass1": 0.5,
+   "diff": -0.05,
+   "ci95": [
+    -0.1167,
+    0.0167
+   ]
+  },
+  "abl_A1NV-A0NV": {
+   "tasks": 15,
+   "x_pass1": 0.5167,
+   "y_pass1": 0.5167,
+   "diff": 0.0,
+   "ci95": [
+    -0.1333,
+    0.15
+   ]
+  },
+  "rep_A1-A0": {
+   "tasks": 15,
+   "x_pass1": 0.2,
+   "y_pass1": 0.2,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "rep_A3-A0": {
+   "tasks": 15,
+   "x_pass1": 0.2,
+   "y_pass1": 0.2,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "rep_A3-A1": {
+   "tasks": 15,
+   "x_pass1": 0.2,
+   "y_pass1": 0.2,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "A1T-A0NV": {
+   "tasks": 15,
+   "x_pass1": 0.5667,
+   "y_pass1": 0.5167,
+   "diff": 0.05,
+   "ci95": [
+    -0.0667,
+    0.1833
+   ]
+  },
+  "A1T-A1NV": {
+   "tasks": 15,
+   "x_pass1": 0.5667,
+   "y_pass1": 0.5167,
+   "diff": 0.05,
+   "ci95": [
+    -0.0667,
+    0.1667
+   ]
+  }
+ },
+ "contrasts_sqlonly_unchanged_only": {
+  "mini_A1-A0": {
+   "tasks": 34,
+   "x_pass1": 0.6176,
+   "y_pass1": 0.625,
+   "diff": -0.0074,
+   "ci95": [
+    -0.0662,
+    0.0515
+   ]
+  },
+  "mini_A2-A0": {
+   "tasks": 34,
+   "x_pass1": 0.5882,
+   "y_pass1": 0.625,
+   "diff": -0.0368,
+   "ci95": [
+    -0.1103,
+    0.0294
+   ]
+  },
+  "mini_A3-A0": {
+   "tasks": 34,
+   "x_pass1": 0.7206,
+   "y_pass1": 0.625,
+   "diff": 0.0956,
+   "ci95": [
+    -0.0221,
+    0.2206
+   ]
+  },
+  "mini_A3-A1": {
+   "tasks": 34,
+   "x_pass1": 0.7206,
+   "y_pass1": 0.6176,
+   "diff": 0.1029,
+   "ci95": [
+    -0.0147,
+    0.2353
+   ]
+  },
+  "mini_A2-A1": {
+   "tasks": 34,
+   "x_pass1": 0.5882,
+   "y_pass1": 0.6176,
+   "diff": -0.0294,
+   "ci95": [
+    -0.0809,
+    0.0221
+   ]
+  },
+  "abl_A1NV-A0NV": {
+   "tasks": 34,
+   "x_pass1": 0.7426,
+   "y_pass1": 0.7132,
+   "diff": 0.0294,
+   "ci95": [
+    -0.0294,
+    0.0882
+   ]
+  },
+  "rep_A1-A0": {
+   "tasks": 34,
+   "x_pass1": 0.6397,
+   "y_pass1": 0.5882,
+   "diff": 0.0515,
+   "ci95": [
+    0.0,
+    0.125
+   ]
+  },
+  "rep_A3-A0": {
+   "tasks": 34,
+   "x_pass1": 0.625,
+   "y_pass1": 0.5882,
+   "diff": 0.0368,
+   "ci95": [
+    -0.0882,
+    0.1618
+   ]
+  },
+  "rep_A3-A1": {
+   "tasks": 34,
+   "x_pass1": 0.625,
+   "y_pass1": 0.6397,
+   "diff": -0.0147,
+   "ci95": [
+    -0.1618,
+    0.1324
+   ]
+  },
+  "A1T-A0NV": {
+   "tasks": 34,
+   "x_pass1": 0.7132,
+   "y_pass1": 0.7132,
+   "diff": 0.0,
+   "ci95": [
+    -0.0809,
+    0.0809
+   ]
+  },
+  "A1T-A1NV": {
+   "tasks": 34,
+   "x_pass1": 0.7132,
+   "y_pass1": 0.7426,
+   "diff": -0.0294,
+   "ci95": [
+    -0.1103,
+    0.0515
+   ]
+  }
+ },
+ "subsets_sqlonly": {
+  "A3-A0_input_identical_24": {
+   "tasks": 24,
+   "x_pass1": 0.8229,
+   "y_pass1": 0.7917,
+   "diff": 0.0312,
+   "ci95": [
+    -0.0625,
+    0.1458
+   ]
+  },
+  "A1-A0_input_identical_24": {
+   "tasks": 24,
+   "x_pass1": 0.7708,
+   "y_pass1": 0.7917,
+   "diff": -0.0208,
+   "ci95": [
+    -0.1146,
+    0.0729
+   ]
+  },
+  "A3-A0_provenance_safe_41": {
+   "tasks": 41,
+   "x_pass1": 0.6768,
+   "y_pass1": 0.6463,
+   "diff": 0.0305,
+   "ci95": [
+    -0.0488,
+    0.122
+   ]
+  },
+  "A1-A0_provenance_safe_41": {
+   "tasks": 41,
+   "x_pass1": 0.6402,
+   "y_pass1": 0.6463,
+   "diff": -0.0061,
+   "ci95": [
+    -0.0671,
+    0.0549
+   ]
+  },
+  "A3-A0_nonfanout_45": {
+   "tasks": 45,
+   "x_pass1": 0.6778,
+   "y_pass1": 0.6056,
+   "diff": 0.0722,
+   "ci95": [
+    -0.0167,
+    0.1722
+   ]
+  },
+  "A3-A0_fanout4": {
+   "tasks": 4,
+   "x_pass1": 0.5625,
+   "y_pass1": 0.375,
+   "diff": 0.1875,
+   "ci95": [
+    -0.1875,
+    0.75
+   ]
+  }
+ },
+ "passk_sqlonly": {
+  "A1-A0_pass^2_49": {
+   "tasks": 49,
+   "diff": -0.0272,
+   "ci95": [
+    -0.1088,
+    0.051
+   ]
+  },
+  "A1-A0_pass^2_changed": {
+   "tasks": 15,
+   "diff": -0.0667,
+   "ci95": [
+    -0.2111,
+    0.0333
+   ]
+  },
+  "A1-A0_pass^4_49": {
+   "tasks": 49,
+   "diff": -0.0408,
+   "ci95": [
+    -0.1633,
+    0.0612
+   ]
+  },
+  "A1-A0_pass^4_changed": {
+   "tasks": 15,
+   "diff": -0.1333,
+   "ci95": [
+    -0.3333,
+    0.0
+   ]
+  }
+ },
+ "contrasts_full_rescored_49": {
+  "mini_A1-A0": {
+   "tasks": 49,
+   "x_pass1": 0.5969,
+   "y_pass1": 0.6071,
+   "diff": -0.0102,
+   "ci95": [
+    -0.0612,
+    0.0408
+   ]
+  },
+  "mini_A2-A0": {
+   "tasks": 49,
+   "x_pass1": 0.5612,
+   "y_pass1": 0.6071,
+   "diff": -0.0459,
+   "ci95": [
+    -0.1071,
+    0.0102
+   ]
+  },
+  "mini_A3-A0": {
+   "tasks": 49,
+   "x_pass1": 0.6071,
+   "y_pass1": 0.6071,
+   "diff": 0.0,
+   "ci95": [
+    -0.0816,
+    0.0816
+   ]
+  },
+  "mini_A3-A1": {
+   "tasks": 49,
+   "x_pass1": 0.6071,
+   "y_pass1": 0.5969,
+   "diff": 0.0102,
+   "ci95": [
+    -0.0765,
+    0.102
+   ]
+  },
+  "mini_A2-A1": {
+   "tasks": 49,
+   "x_pass1": 0.5612,
+   "y_pass1": 0.5969,
+   "diff": -0.0357,
+   "ci95": [
+    -0.0765,
+    0.0051
+   ]
+  },
+  "abl_A1NV-A0NV": {
+   "tasks": 49,
+   "x_pass1": 0.6173,
+   "y_pass1": 0.5969,
+   "diff": 0.0204,
+   "ci95": [
+    -0.0408,
+    0.0816
+   ]
+  },
+  "rep_A1-A0": {
+   "tasks": 49,
+   "x_pass1": 0.4847,
+   "y_pass1": 0.4541,
+   "diff": 0.0306,
+   "ci95": [
+    0.0,
+    0.0816
+   ]
+  },
+  "rep_A3-A0": {
+   "tasks": 49,
+   "x_pass1": 0.4949,
+   "y_pass1": 0.4541,
+   "diff": 0.0408,
+   "ci95": [
+    -0.0408,
+    0.1224
+   ]
+  },
+  "rep_A3-A1": {
+   "tasks": 49,
+   "x_pass1": 0.4949,
+   "y_pass1": 0.4847,
+   "diff": 0.0102,
+   "ci95": [
+    -0.0816,
+    0.102
+   ]
+  },
+  "A1T-A0NV": {
+   "tasks": 49,
+   "x_pass1": 0.6173,
+   "y_pass1": 0.5969,
+   "diff": 0.0204,
+   "ci95": [
+    -0.0459,
+    0.0867
+   ]
+  },
+  "A1T-A1NV": {
+   "tasks": 49,
+   "x_pass1": 0.6173,
+   "y_pass1": 0.6173,
+   "diff": 0.0,
+   "ci95": [
+    -0.0663,
+    0.0663
+   ]
+  },
+  "A3-A0NV": {
+   "tasks": 49,
+   "x_pass1": 0.6071,
+   "y_pass1": 0.5969,
+   "diff": 0.0102,
+   "ci95": [
+    -0.0459,
+    0.0663
+   ]
+  }
+ },
+ "subsets_full_rescored": {
+  "A3-A0_input_identical_24": {
+   "tasks": 24,
+   "x_pass1": 0.8229,
+   "y_pass1": 0.7917,
+   "diff": 0.0312,
+   "ci95": [
+    -0.0625,
+    0.1458
+   ]
+  },
+  "A3-A0_provenance_safe_41": {
+   "tasks": 41,
+   "x_pass1": 0.6768,
+   "y_pass1": 0.6463,
+   "diff": 0.0305,
+   "ci95": [
+    -0.0488,
+    0.122
+   ]
+  },
+  "A3-A0_nonfanout_45": {
+   "tasks": 45,
+   "x_pass1": 0.6333,
+   "y_pass1": 0.6278,
+   "diff": 0.0056,
+   "ci95": [
+    -0.0833,
+    0.0944
+   ]
+  },
+  "A3-A0_fanout4": {
+   "tasks": 4,
+   "x_pass1": 0.3125,
+   "y_pass1": 0.375,
+   "diff": -0.0625,
+   "ci95": [
+    -0.1875,
+    0.0
+   ]
+  }
+ },
+ "execution_equivalence_sqlonly_changed_primary": {
+  "11": {
+   "database": "california_schools",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "28": {
+   "database": "california_schools",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "77": {
+   "database": "california_schools",
+   "verdict": "string_differs_results_EQUAL"
+  },
+  "115": {
+   "database": "financial",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "402": {
+   "database": "card_games",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "557": {
+   "database": "codebase_community",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "682": {
+   "database": "codebase_community",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "1037": {
+   "database": "european_football_2",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "1040": {
+   "database": "european_football_2",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "1103": {
+   "database": "european_football_2",
+   "verdict": "string_differs_results_EQUAL"
+  },
+  "1114": {
+   "database": "european_football_2",
+   "verdict": "string_differs_results_EQUAL"
+  },
+  "1205": {
+   "database": "thrombosis_prediction",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "1243": {
+   "database": "thrombosis_prediction",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "1473": {
+   "database": "debit_card_specializing",
+   "verdict": "string_differs_results_DIFFER"
+  },
+  "1490": {
+   "database": "debit_card_specializing",
+   "verdict": "string_differs_results_DIFFER"
+  }
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "estimator": "paired per-task run-mean pass@1 differences; task-level bootstrap 95% CI, 10,000 resamples, seed 20261122 (reset before each contrast, per analysis_a16_sqlonly_repeated.py)",
+ "item1_distance_strata": {
+  "tertile_cutpoints": [
+   0.1912,
+   0.2383
+  ],
+  "primary_tasks": 97,
+  "validation": {
+   "primary_diff": -0.018,
+   "primary_ci95": [
+    -0.0567,
+    0.0206
+   ],
+   "matches_published": true,
+   "corrected_subset_matches_published": true
+  },
+  "strata": {
+   "near": {
+    "n": 33,
+    "qids": [
+     199,
+     208,
+     214,
+     230,
+     235,
+     251,
+     273,
+     340,
+     453,
+     537,
+     540,
+     544,
+     557,
+     680,
+     748,
+     781,
+     797,
+     800,
+     831,
+     855,
+     868,
+     1103,
+     1155,
+     1313,
+     1314,
+     1319,
+     1351,
+     1352,
+     1415,
+     1472,
+     1473,
+     1495,
+     1496
+    ],
+    "diff": -0.0379,
+    "published_diff": -0.0379,
+    "point_estimate_reproduces": true,
+    "ci95_per_contrast_reseed": [
+     -0.0909,
+     0.0152
+    ],
+    "ci95_shared_stream_sensitivity": [
+     -0.0909,
+     0.0152
+    ],
+    "spans_zero_reseed": true,
+    "spans_zero_shared_stream": true
+   },
+   "mid": {
+    "n": 32,
+    "qids": [
+     2,
+     3,
+     11,
+     14,
+     89,
+     92,
+     100,
+     115,
+     138,
+     183,
+     242,
+     402,
+     578,
+     682,
+     812,
+     844,
+     900,
+     920,
+     924,
+     1088,
+     1096,
+     1114,
+     1195,
+     1205,
+     1209,
+     1218,
+     1228,
+     1272,
+     1368,
+     1426,
+     1476,
+     1499
+    ],
+    "diff": 0.0078,
+    "published_diff": 0.0078,
+    "point_estimate_reproduces": true,
+    "ci95_per_contrast_reseed": [
+     -0.0703,
+     0.1016
+    ],
+    "ci95_shared_stream_sensitivity": [
+     -0.0625,
+     0.0938
+    ],
+    "spans_zero_reseed": true,
+    "spans_zero_shared_stream": true
+   },
+   "far": {
+    "n": 32,
+    "qids": [
+     28,
+     34,
+     35,
+     71,
+     76,
+     77,
+     154,
+     162,
+     168,
+     327,
+     356,
+     375,
+     401,
+     419,
+     459,
+     524,
+     545,
+     583,
+     735,
+     839,
+     909,
+     921,
+     923,
+     1037,
+     1040,
+     1055,
+     1084,
+     1094,
+     1181,
+     1243,
+     1475,
+     1490
+    ],
+    "diff": -0.0234,
+    "published_diff": -0.0234,
+    "point_estimate_reproduces": true,
+    "ci95_per_contrast_reseed": [
+     -0.0938,
+     0.0312
+    ],
+    "ci95_shared_stream_sensitivity": [
+     -0.0938,
+     0.0391
+    ],
+    "spans_zero_reseed": true,
+    "spans_zero_shared_stream": true
+   }
+  },
+  "all_point_estimates_reproduce": true,
+  "all_intervals_span_zero": true
+ },
+ "item2_abl_A1_retrieval": {
+  "per_run": {
+   "run1": {
+    "file": "traces_abl_A1_run1.jsonl",
+    "s2_trajectories": 100,
+    "with_any_retrieval": 18,
+    "with_fingerprint_hit": 1,
+    "episodes_retrieved_total": 28
+   },
+   "run2": {
+    "file": "traces_abl_A1_run2.jsonl",
+    "s2_trajectories": 100,
+    "with_any_retrieval": 18,
+    "with_fingerprint_hit": 0,
+    "episodes_retrieved_total": 18
+   },
+   "run3": {
+    "file": "traces_abl_A1_run3.jsonl",
+    "s2_trajectories": 100,
+    "with_any_retrieval": 18,
+    "with_fingerprint_hit": 0,
+    "episodes_retrieved_total": 18
+   },
+   "run4": {
+    "file": "traces_abl_A1_run4.jsonl",
+    "s2_trajectories": 100,
+    "with_any_retrieval": 18,
+    "with_fingerprint_hit": 0,
+    "episodes_retrieved_total": 27
+   }
+  },
+  "definition": "trajectory counts when trace field 'retrieved' is a non-empty list (analysis_fixes.py retrieval_stats)",
+  "pooled": {
+   "s2_trajectories": 400,
+   "with_any_retrieval": 72,
+   "fraction": 0.18
+  },
+  "mean_per_run": 18.0,
+  "paper_claim_check": {
+   "claim": "18 of 100 Session-2 trajectories",
+   "matches_single_run": true,
+   "matches_every_run": true,
+   "matches_mean_per_run": true
+  }
+ },
+ "item3_starved_A3_zero_attempts": {
+  "per_run": {
+   "run1": {
+    "file": "traces_rep_A3_starved_run1.jsonl",
+    "trajectories": 69,
+    "zero_attempts": 26,
+    "fraction_zero": 0.3768,
+    "complete_100": false
+   },
+   "run2": {
+    "file": "traces_rep_A3_starved_run2.jsonl",
+    "trajectories": 100,
+    "zero_attempts": 36,
+    "fraction_zero": 0.36,
+    "complete_100": true
+   },
+   "run3": {
+    "file": "traces_rep_A3_starved_run3.jsonl",
+    "trajectories": 100,
+    "zero_attempts": 36,
+    "fraction_zero": 0.36,
+    "complete_100": true
+   },
+   "run4": {
+    "file": "traces_rep_A3_starved_run4.jsonl",
+    "trajectories": 100,
+    "zero_attempts": 36,
+    "fraction_zero": 0.36,
+    "complete_100": true
+   }
+  },
+  "definition": "zero attempts := trace field n_attempts == 0; verified identical to len(attempts) == 0 on every row",
+  "n_attempts_field_matches_attempts_list_everywhere": true,
+  "pooled_all_files": {
+   "trajectories": 369,
+   "zero_attempts": 134,
+   "fraction_zero": 0.3631
+  },
+  "pooled_complete_runs_only": {
+   "runs": 3,
+   "trajectories": 300,
+   "zero_attempts": 108,
+   "fraction_zero": 0.36
+  },
+  "each_complete_run_fraction": [
+   0.36
+  ]
+ }
+}

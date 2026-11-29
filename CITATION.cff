@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Episodic Failure Memory Does Not Help Text-to-SQL Agents: A Compute-Fair, Corrected-Label Evaluation on BIRD"
+authors:
+  - family-names: "Sivaraman"
+    given-names: "Mogana Kumaran"
+    affiliation: "Independent Researcher, San Francisco, CA, USA"
+year: 2026
+license: MIT
