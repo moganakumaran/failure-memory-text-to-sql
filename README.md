@@ -28,10 +28,23 @@ Memory acquisition was healthy (100 episodes from 177 observed failures, rate 0.
 
 **Correction (Amendment A16, 2026-11-24):** the corrected labels used in this package were re-derived as SQL-only corrections. An earlier version imported Jin et al.'s full corrections file, which also revises the questions and evidence, while the agents were prompted with the original inputs — so 8 of the 49 corrected-label golds differed from the SQL-only corrections. The corrected-label headline changes accordingly: A3 − A0 on the 49 tasks is +8.2 points (not exactly 0.0), and the corrected-label A1 − A0 is −0.5 points (not −1.0). The same amendment discloses that generate-and-select (A3) bypasses the self-verifier the other arms use (verifier-matched contrast: +1.3 points on original labels, +1.5 on corrected labels) and that 9 of the 60 drift tasks are defective and are excluded from the primary drift analysis. See `results/a16_fix_memo.md` and the paper's §3.1, §3.3, §5.2, and §5.4.
 
+**Amendment A17 (2026-11-30): independent audit and pre-registered oracle/placebo arms.** A read-only audit of this package found that the acquisition code labels every verifier-rejection episode as failure class F6, with the rejection sentence as its error signature. As a result the fingerprint fast path could match only execution-error episodes (15 of 100), and the staleness flag (schema version is a constant "v1") never fired. The arm called "fingerprinted" is therefore effectively similarity retrieval. The audit also found: the split was built by gold-SQL structural similarity rather than by observed failure class as the frozen protocol specified; Session-1 tasks retrieve within Session 1; A2 built its own store; and the stale-memory arm's store consists of the same 60 drift questions' pre-drift repairs. Re-executing the stored SQL showed that in 21 of the 85 verifier-rejection episodes, the rejected first attempt was correct and the stored "fix" was not (the reverse occurred in 4).
+
+Two arms were then pre-registered (design, blocks hash and analysis frozen in A17 before any run) and run against a concurrent no-memory control (A0c; 1,200 trajectories, $4.25):
+
+| Contrast (97 tasks, original labels) | Paired pass@1 difference |
+|---|---|
+| A5 oracle (paired task's gold SQL injected) − A0c | +2.6 pts (−0.8…+6.4) |
+| A6 placebo (irrelevant episodes, count matched to A1) − A0c | +2.1 pts (−0.8…+5.2) |
+| A0c − A0 (stored, 2026-11-22): drift check | +0.5 pts (−3.1…+4.1) |
+| A1 (stored) − A6, non-concurrent | −4.4 pts (−7.7…−1.3; database-cluster −8.8…0.0) |
+
+So even correct, relevant content in this channel did not detectably help on these pairs. Results: `results/pathb_results.json` and `results/a17_exec_results.json`; code: `code/pathb_blocks.py`, `code/analysis_pathb.py`, `code/analysis_a17_exec.py`, `code/make_figures_a17.py`.
+
 ## Repository layout
 
 - `paper/` — the revised manuscript (PVLDB format: `manuscript-pvldb.pdf`, LaTeX source `manuscript-pvldb.tex` + `refs.bib`) and figures. The pre-revision arXiv manuscripts were removed in the revision sync; they remain in this repository's git history.
-- `protocol/` — the frozen pilot protocol v2 with dated amendments A1–A16, the substrate specification (task selection and corrected-label policy), and the power analysis that set the split sizes and the +12-point GO margin.
+- `protocol/` — the frozen pilot protocol v2 with dated amendments A1–A17, the substrate specification (task selection and corrected-label policy), and the power analysis that set the split sizes and the +12-point GO margin.
 - `code/` — the experiment harness (`pilot.py`, `pilot_lib.py`), split/drift builders, dry runs, analysis scripts (including the A15 transplant run and the revision re-scoring scripts), and figure scripts. `code/README-code.md` maps each file to the paper section it supports.
 - `data/` — the frozen task splits (`splits_repeated.csv`, `drift_spec.csv`), the task manifest (`manifest_v2.csv`), and the drift-adjusted corrected golds used for the revision's corrected-label drift scoring (`mvr_drift_adjusted_corrected_golds.jsonl`). The BIRD benchmark itself is **not** redistributed; see `data/README-data.md` for how to obtain BIRD and the corrected labels.
 - `traces/` — the complete run record: per-trajectory traces and episode journals for the main study, the open-model replication, the drift split, the verifier ablation, and the A15 store-transplant ablation.

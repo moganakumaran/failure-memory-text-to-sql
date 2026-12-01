@@ -54,9 +54,13 @@ def gen_prompt(db_path, task, memory_block=""):
                              memory_block=memory_block, question=task["question"])
 
 def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
-             acquire=True, run_id="r0", a1_avg_tokens=None, verifier=True):
+             acquire=True, run_id="r0", a1_avg_tokens=None, verifier=True,
+             memory_override=None):
     """One trajectory. Returns trace dict. store: live EpisodeStore (Phase 1);
-    frozen_store: list snapshot for retrieval-only phases."""
+    frozen_store: list snapshot for retrieval-only phases.
+    memory_override (Amendment A17, arms A5/A6): a precomputed memory block injected
+    verbatim in place of retrieval; arm names A0c/A5/A6 take no retrieval path, so
+    with memory_override=None an arm behaves exactly like A0."""
     qid = task["question_id"]
     schema_elems = set()
     t_in = t_out = 0
@@ -78,6 +82,9 @@ def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
                                      db_id=task["db_id"], k=3)
         memory_block = L.episode_prompt_block(got, with_meta=(arm != "A2"))
         retrieved_meta = [{"fp": g["fingerprint"], "cls": g["failure_class"]} for g in got]
+    if memory_override is not None:
+        memory_block = memory_override
+        retrieved_meta = [{"override": arm}]
     prompt = gen_prompt(db_path, task, memory_block)
     answer_sql, accepted = None, False
     failures = []   # (error_text, failed_sql)
@@ -176,6 +183,11 @@ def _budgeted_call(call, prompt, spent, cap):
     txt, pt, ot, dt, _ = call(prompt, max_tokens=min(2600, remaining))
     return txt, pt, ot, dt
 
+# NOTE (Amendment A17): this is the post-A10/A13 A3 implementation (whole-trajectory
+# cap incl. selector; estimator divisor 3.5; mercy rule). The main-study (Stage 2)
+# A3 traces were produced by the EARLIER version, whose cap check ran only before
+# candidate-generation calls (selector outside the cap) and which emitted no
+# cap_fallback / cap_mercy fields. That earlier version is not in this release.
 def run_task_a3(call, db_path, task, *, run_id="r0", token_cap=None):
     """Generate-and-select: 3 candidates, executed, selector picks; NO verifier
     on the pick (Amendment A16: the earlier docstring claimed a verifier step
@@ -287,6 +299,11 @@ def main():
                          "episode store transplanted from the same run index's verifier-on A1 "
                          "Session-1 journal (episodes_stage1_A1_run{n}.jsonl, phase S1). "
                          "Loads only S6-legitimate journaled episodes as-is; no gold anywhere.")
+    ap.add_argument("--pathb", action="store_true",
+                    help="Amendment A17 Path B: arms A0c/A5/A6, repeated split, Session 2 only, "
+                         "verifier ON, blocks from pathb_blocks.jsonl (A0c = no block)")
+    ap.add_argument("--pair-start", type=int, default=0, help="A17 sharding: first pair index (inclusive)")
+    ap.add_argument("--pair-end", type=int, default=None, help="A17 sharding: last pair index (exclusive)")
     ap.add_argument("--out", default="pilot")
     args = ap.parse_args()
     call = L.make_caller(args.backend)
@@ -320,7 +337,29 @@ def main():
 
     run_ids = [args.only_run] if args.only_run else list(range(1, args.runs + 1))
     try:
-        if args.split == "repeated" and args.transplant:
+        if args.split == "repeated" and args.pathb:
+            # Amendment A17 Path B. Session 2 only; no acquisition; no retrieval.
+            # A5/A6 inject the frozen, hashed block for (run, qid); A0c injects none.
+            blocks = {}
+            for line in open(HF / "pathb_blocks.jsonl"):
+                b = json.loads(line)
+                blocks[(b["arm"], b["run_id"], b["qid"])] = b["block"]
+            pairs = list(csv.DictReader(open(HF / "splits_repeated.csv")))
+            if args.limit_pairs:
+                pairs = pairs[:args.limit_pairs]
+            pairs = pairs[args.pair_start:args.pair_end]   # sharding only; arms stay interleaved per task
+            for run in run_ids:
+                rid = f"run{run}"
+                for p in pairs:
+                    t = DEV[int(p["session2_qid"])]
+                    dbp = L.DBROOT / t["db_id"] / f"{t['db_id']}.sqlite"
+                    for arm in arms:
+                        if (arm, rid, "S2", t["question_id"]) in done:
+                            continue
+                        override = None if arm == "A0c" else blocks[(arm, rid, t["question_id"])]
+                        emit(run_task(call, dbp, t, arm=arm, run_id=rid, acquire=False,
+                                      memory_override=override), "S2")
+        elif args.split == "repeated" and args.transplant:
             # Amendment A15: A1-T store-transplant verifier ablation.
             # Session 2 ONLY, verifier OFF (identical to the A14 --no-verifier
             # A1 ablation) except the retrieval store is transplanted from the
