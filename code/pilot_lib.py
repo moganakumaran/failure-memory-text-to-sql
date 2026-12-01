@@ -144,7 +144,68 @@ def call_openrouter(prompt, model="qwen/qwen-2.5-coder-32b-instruct", max_tokens
     rep_ledger_charge(usd)
     return (out["choices"][0]["message"]["content"], pt, ot, time.time() - t0, usd)
 
+# ---------------------------------------------------------------- Amendment A17 (Path B)
+# Direct OpenAI caller. Sends the IDENTICAL request body the main study's helper sent
+# (model, one user message, max_completion_tokens; no temperature or other sampling
+# parameter), reading the key from the OPENAI_API_KEY environment variable. Charged to
+# a separate ledger with its own hard cap (A17: $8.00).
+PATHB_LEDGER = BASE / "pilot_spend_pathb.json"
+PATHB_CAP_USD = 8.00
+
+def _pathb_ledger_load():
+    if PATHB_LEDGER.exists():
+        return json.loads(PATHB_LEDGER.read_text())
+    return {"usd": 0.0, "calls": 0, "note": "Amendment A17 Path B ledger"}
+
+def _pathb_ledger_charge(usd):
+    import fcntl
+    lock = open(PATHB_LEDGER.with_suffix(".lock"), "w")
+    with lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        led = _pathb_ledger_load()
+        led["usd"] = round(led["usd"] + usd, 6)
+        led["calls"] += 1
+        tmp = PATHB_LEDGER.with_suffix(".tmp")
+        tmp.write_text(json.dumps(led, indent=1))
+        os.replace(tmp, PATHB_LEDGER)
+        return led["usd"]
+
+def call_openai_direct(prompt, model="gpt-5-mini-2025-08-07", max_tokens=4000):
+    import urllib.request, urllib.error
+    led = _pathb_ledger_load()
+    if led["usd"] + 0.02 > PATHB_CAP_USD:      # same conservative per-call gate as call_openai
+        raise BudgetStop(f"A17 cap ${PATHB_CAP_USD} would be exceeded (spent ${led['usd']})")
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        raise RuntimeError("OPENAI_API_KEY is not set in the environment")
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}],
+                       "max_completion_tokens": max_tokens}).encode()
+    t0 = time.time()
+    out = None
+    for attempt in range(2):  # one retry, transport/5xx only (never on 4xx API errors)
+        req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=body,
+                                     headers={"Content-Type": "application/json",
+                                              "Authorization": f"Bearer {key}"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                out = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 1:
+                raise RuntimeError(f"API error {e.code}: {e.read()[:300]!r}")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            if attempt == 1:
+                raise RuntimeError(f"transport failure twice: {e}")
+        time.sleep(5)
+    txt = out["choices"][0]["message"]["content"] or ""
+    u = out.get("usage", {})
+    pt, ot = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+    total = _pathb_ledger_charge(pt * MINI_IN + ot * MINI_OUT)
+    return txt, pt, ot, time.time() - t0, total
+
 def make_caller(backend):
+    if backend == "openai_direct":
+        return call_openai_direct
     if backend == "openai":
         return call_openai
     if backend == "openrouter":
@@ -264,6 +325,16 @@ def error_signature(err):
         return "ambiguous-column"
     return e.split(":")[-1].strip()[:60] or "exec-error"
 
+# KNOWN DEFECT (disclosed in Amendment A17; left unchanged so the stored traces and
+# journals remain interpretable). pilot.py's acquisition passes the STRING
+# "verifier rejected the result as not answering the question" (not None) as `error`
+# for verifier-reject episodes. error_signature() therefore returns that sentence as
+# the signature and failure_class_of() falls through to the default "F6"; the "F7"
+# branch is unreachable at acquisition. Consequences in every stored store: all
+# verifier-reject episodes are class F6 with a signature that retrieve_fingerprint()
+# is never queried with (it is called only with execution-error signatures), so they
+# can be retrieved only by similarity. schema_version is also always "v1" (pilot.py),
+# so the staleness flag can never be True.
 def failure_class_of(sig):
     return {"no-such-column": "F1", "no-such-table": "F1", "ambiguous-column": "F1",
             "syntax": "F6", "verifier-reject": "F7"}.get(sig, "F6")

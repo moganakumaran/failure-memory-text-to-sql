@@ -84,6 +84,30 @@ repository is superseded by this release package.)
   A1−A0 −1.0) are withdrawn under Amendment A16. Do not use it to
   reproduce the current figures.
 
+**Amendment A17 (2026-11-30): independent audit disclosures and Path B**
+- `pathb_blocks.py` — builds the injected blocks for the oracle (A5) and
+  footprint-matched placebo (A6) arms; output `data/pathb_blocks.jsonl`, whose
+  sha256 is frozen in A17 before any run.
+- `pilot.py --pathb` / `pilot_lib.call_openai_direct` — Path B harness mode:
+  arms A0c/A5/A6, repeated split, Session 2 only, verifier on, no acquisition
+  or retrieval; direct OpenAI caller sending the main study's request body,
+  key read from `OPENAI_API_KEY`, own ledger capped at $8.
+- `analysis_pathb.py` — the A17 pre-registered analysis (§5.8); output
+  `results/pathb_results.json`.
+- `analysis_a17_exec.py` — execution-only re-analyses (no model calls):
+  verifier-reject episode transitions, episode precision on SQL-only golds,
+  independent SQL-only rescoring of all corrected-label contrasts and the
+  label difference-in-differences, the official-BIRD-evaluator rescoring, and
+  q356 timing; output `results/a17_exec_results.json`.
+- Known defect, annotated in `pilot_lib.py` and left unchanged so stored
+  traces remain interpretable: verifier-reject episodes are labelled class F6
+  with the rejection sentence as their error signature, and schema version is
+  the constant "v1" (see A17(a)2).
+- Not regenerable from this release: `build_drift.py` needs `manifest_v1.csv`
+  (not included) and writes `drift_spec.csv` in place; the main-study A3
+  traces came from the pre-A10 `run_task_a3`, which `pilot.py` no longer
+  contains.
+
 All paired contrasts use per-task run-mean pass@1 with task-level bootstrap
 95% CIs (10,000 resamples, seed 20261122).
 
