@@ -47,15 +47,31 @@ It executed without error and returned {nrows} row(s). First rows: {preview}
 Does this result plausibly and completely answer the question (right entities, right columns, sensible values)?
 Reply with exactly ACCEPT if yes. If not, reply REVISE on the first line, then the corrected SQL only."""
 
-def gen_prompt(db_path, task, memory_block=""):
-    ev = task.get("evidence") or ""
+VERIFY_PROMPT_SCHEMA = """You are checking your own work. Question: {question}
+
+Database schema:
+{schema}
+
+{evidence_block}Your SQL:
+{sql}
+
+It executed without error and returned {nrows} row(s). First rows: {preview}
+
+Does this result plausibly and completely answer the question (right entities, right columns, sensible values)?
+Reply with exactly ACCEPT if yes. If not, reply REVISE on the first line, then the corrected SQL only."""
+
+MEM_ARMS = ("A1", "A2", "A4", "A1-T", "A1-NH", "A1-SV")
+FP_ARMS = ("A1", "A4", "A1-T", "A1-NH", "A1-SV")
+
+def gen_prompt(db_path, task, memory_block="", hint=True):
+    ev = (task.get("evidence") or "") if hint else ""
     return GEN_PROMPT.format(schema=L.schema_text(db_path),
                              evidence_block=(f"Hint: {ev}\n" if ev else ""),
                              memory_block=memory_block, question=task["question"])
 
 def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
              acquire=True, run_id="r0", a1_avg_tokens=None, verifier=True,
-             memory_override=None):
+             memory_override=None, hint=True, verifier_schema=False, example_pool=None):
     """One trajectory. Returns trace dict. store: live EpisodeStore (Phase 1);
     frozen_store: list snapshot for retrieval-only phases.
     memory_override (Amendment A17, arms A5/A6): a precomputed memory block injected
@@ -75,7 +91,7 @@ def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
         if retrieval_pool is not None:
             return retrieval_pool
         return active_store.episodes if active_store is not None else []
-    if arm in ("A1", "A2", "A4", "A1-T") :
+    if arm in MEM_ARMS:
         eps = L.EpisodeStore()
         eps.episodes = pool_eps()
         got = eps.retrieve_embedding(question=task["question"], schema_elements=set(),
@@ -85,7 +101,13 @@ def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
     if memory_override is not None:
         memory_block = memory_override
         retrieved_meta = [{"override": arm}]
-    prompt = gen_prompt(db_path, task, memory_block)
+    if example_pool is not None:   # Amendment A18, arm A7: self-accepted question+SQL examples
+        exs = L.EpisodeStore(); exs.episodes = example_pool
+        got = exs.retrieve_embedding(question=task["question"], schema_elements=set(),
+                                     db_id=task["db_id"], k=3)
+        memory_block = L.example_prompt_block(got)
+        retrieved_meta = [{"example_qid": g["qid"]} for g in got]
+    prompt = gen_prompt(db_path, task, memory_block, hint=hint)
     answer_sql, accepted = None, False
     failures = []   # (error_text, failed_sql)
     lat = 0.0
@@ -108,7 +130,7 @@ def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
                       f"Write a corrected single SQLite query for the question: {task['question']}\n"
                       f"Use only this schema:\n{L.schema_text(db_path)}\nOutput only the SQL.")
             # fingerprint re-retrieval after an observed failure (A1/A4 only)
-            if arm in ("A1", "A4", "A1-T") and failures:
+            if arm in FP_ARMS and failures:
                 eps = L.EpisodeStore(); eps.episodes = pool_eps()
                 hits, stale = eps.retrieve_fingerprint(
                     failure_sig=L.error_signature(err),
@@ -126,8 +148,15 @@ def run_task(call, db_path, task, *, arm, store=None, frozen_store=None,
             answer_sql, accepted = sql, True
             break
         preview = str(rows[:5])[:300]
-        vprompt = VERIFY_PROMPT.format(question=task["question"], sql=sql,
-                                       nrows=len(rows), preview=preview)
+        if verifier_schema:   # Amendment A18: verifier also sees schema and (if given) the hint
+            ev = (task.get("evidence") or "") if hint else ""
+            vprompt = VERIFY_PROMPT_SCHEMA.format(question=task["question"], sql=sql,
+                                                  schema=L.schema_text(db_path),
+                                                  evidence_block=(f"Hint: {ev}\n" if ev else ""),
+                                                  nrows=len(rows), preview=preview)
+        else:
+            vprompt = VERIFY_PROMPT.format(question=task["question"], sql=sql,
+                                           nrows=len(rows), preview=preview)
         vtxt, pt, ot, dt, _sp = call(vprompt)
         t_in += pt; t_out += ot; lat += dt
         if vtxt.strip().upper().startswith("ACCEPT"):
@@ -302,6 +331,11 @@ def main():
     ap.add_argument("--pathb", action="store_true",
                     help="Amendment A17 Path B: arms A0c/A5/A6, repeated split, Session 2 only, "
                          "verifier ON, blocks from pathb_blocks.jsonl (A0c = no block)")
+    ap.add_argument("--a18", choices=["S1", "S2"], default=None,
+                    help="Amendment A18: S1 = A1-SV Session 1 (acquire, journal); S2 = interleaved "
+                         "A0c2/A7/A0-NH/A1-NH/A0-SV/A1-SV, Session 2 only, no acquisition")
+    ap.add_argument("--a18-s1-tag", default="a18_s1",
+                    help="A18 S2: Session-1 store is episodes_<tag>_run<n>.jsonl (smoke runs use their own tag)")
     ap.add_argument("--pair-start", type=int, default=0, help="A17 sharding: first pair index (inclusive)")
     ap.add_argument("--pair-end", type=int, default=None, help="A17 sharding: last pair index (exclusive)")
     ap.add_argument("--out", default="pilot")
@@ -337,7 +371,55 @@ def main():
 
     run_ids = [args.only_run] if args.only_run else list(range(1, args.runs + 1))
     try:
-        if args.split == "repeated" and args.pathb:
+        if args.split == "repeated" and args.a18:
+            # Amendment A18. Embedding backend pinned to hashed TF for every A18 run
+            # (the harness's Ollama model is not installed on the A18 machine); recorded per trace.
+            L._EMBED_MODE = "tf"
+            pairs = list(csv.DictReader(open(HF / "splits_repeated.csv")))
+            if args.limit_pairs:
+                pairs = pairs[:args.limit_pairs]
+            pairs = pairs[args.pair_start:args.pair_end]
+            def emit18(tr, phase):
+                tr["embed_mode"] = L.embed_mode(); tr["amendment"] = "A18"
+                return emit(tr, phase)
+            if args.a18 == "S1":
+                for run in run_ids:
+                    rid = f"run{run}"
+                    store = _rebuild_store(journal_path, "A1-SV", rid, "S1")
+                    seen = len(store.episodes)
+                    for p in pairs:
+                        t = DEV[int(p["session1_qid"])]
+                        if ("A1-SV", rid, "S1", t["question_id"]) in done:
+                            continue
+                        dbp = L.DBROOT / t["db_id"] / f"{t['db_id']}.sqlite"
+                        emit18(run_task(call, dbp, t, arm="A1-SV", store=store, run_id=rid,
+                                        verifier_schema=True), "S1")
+                        seen = journal_new(store, "A1-SV", rid, "S1", seen)
+            else:
+                pool = {}
+                for line in open(HF / "a18_examples.jsonl"):
+                    e = json.loads(line)
+                    e["embedding"] = L.embed(e["intent"] + " " + " ".join(e["schema_elements"]))
+                    pool.setdefault(e["run_id"], []).append(e)
+                for run in run_ids:
+                    rid = f"run{run}"
+                    nh_store = list(_rebuild_store(HF / f"episodes_stage1_A1_run{run}.jsonl", "A1", rid, "S1").episodes)
+                    sv_store = list(_rebuild_store(HF / f"episodes_{args.a18_s1_tag}_run{run}.jsonl", "A1-SV", rid, "S1").episodes)
+                    assert sv_store, f"A1-SV Session-1 store for {rid} is empty or missing"
+                    for p in pairs:
+                        t = DEV[int(p["session2_qid"])]
+                        dbp = L.DBROOT / t["db_id"] / f"{t['db_id']}.sqlite"
+                        spec18 = {"A0c2": {}, "A7": {"example_pool": pool[rid]},
+                                  "A0-NH": {"hint": False},
+                                  "A1-NH": {"hint": False, "frozen_store": nh_store},
+                                  "A0-SV": {"verifier_schema": True},
+                                  "A1-SV": {"verifier_schema": True, "frozen_store": sv_store}}
+                        for arm in arms:
+                            if (arm, rid, "S2", t["question_id"]) in done:
+                                continue
+                            emit18(run_task(call, dbp, t, arm=arm, run_id=rid, acquire=False,
+                                            **spec18[arm]), "S2")
+        elif args.split == "repeated" and args.pathb:
             # Amendment A17 Path B. Session 2 only; no acquisition; no retrieval.
             # A5/A6 inject the frozen, hashed block for (run, qid); A0c injects none.
             blocks = {}

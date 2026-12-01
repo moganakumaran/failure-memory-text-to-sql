@@ -203,9 +203,77 @@ def call_openai_direct(prompt, model="gpt-5-mini-2025-08-07", max_tokens=4000):
     total = _pathb_ledger_charge(pt * MINI_IN + ot * MINI_OUT)
     return txt, pt, ot, time.time() - t0, total
 
+# ---------------------------------------------------------------- Amendment A18
+# Same direct request body as A17 (call_openai_direct, left untouched above), charged to
+# its own ledger with a hard $6.00 cap.
+A18_LEDGER = BASE / "pilot_spend_a18.json"
+A18_CAP_USD = 7.50   # raised from 6.00 by author decision, 2026-12-01 (A18 operational note)
+
+def _a18_ledger_load():
+    if A18_LEDGER.exists():
+        return json.loads(A18_LEDGER.read_text())
+    return {"usd": 0.0, "calls": 0, "note": "Amendment A18 ledger"}
+
+def _a18_ledger_charge(usd):
+    import fcntl
+    lock = open(A18_LEDGER.with_suffix(".lock"), "w")
+    with lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        led = _a18_ledger_load()
+        led["usd"] = round(led["usd"] + usd, 6)
+        led["calls"] += 1
+        tmp = A18_LEDGER.with_suffix(".tmp")
+        tmp.write_text(json.dumps(led, indent=1))
+        os.replace(tmp, A18_LEDGER)
+        return led["usd"]
+
+def call_openai_direct_a18(prompt, model="gpt-5-mini-2025-08-07", max_tokens=4000):
+    import urllib.request, urllib.error
+    led = _a18_ledger_load()
+    if led["usd"] + 0.02 > A18_CAP_USD:
+        raise BudgetStop(f"A18 cap ${A18_CAP_USD} would be exceeded (spent ${led['usd']})")
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        raise RuntimeError("OPENAI_API_KEY is not set in the environment")
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}],
+                       "max_completion_tokens": max_tokens}).encode()
+    t0 = time.time()
+    out = None
+    for attempt in range(2):  # one retry, transport/5xx only
+        req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=body,
+                                     headers={"Content-Type": "application/json",
+                                              "Authorization": f"Bearer {key}"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                out = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 1:
+                raise RuntimeError(f"API error {e.code}: {e.read()[:300]!r}")
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            if attempt == 1:
+                raise RuntimeError(f"transport failure twice: {e}")
+        time.sleep(5)
+    txt = out["choices"][0]["message"]["content"] or ""
+    u = out.get("usage", {})
+    pt, ot = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+    total = _a18_ledger_charge(pt * MINI_IN + ot * MINI_OUT)
+    return txt, pt, ot, time.time() - t0, total
+
+def example_prompt_block(examples):
+    """A18 arm A7: question+SQL examples the agent itself accepted earlier (no gold)."""
+    if not examples:
+        return ""
+    lines = ["\nQuestions on this database you answered earlier in this session, with the SQL you accepted:"]
+    for e in examples:
+        lines.append(f"- Question: {e['intent']}\n  SQL: {e['remediation_sql']}")
+    return "\n".join(lines) + "\n"
+
 def make_caller(backend):
     if backend == "openai_direct":
         return call_openai_direct
+    if backend == "openai_direct_a18":
+        return call_openai_direct_a18
     if backend == "openai":
         return call_openai
     if backend == "openrouter":
